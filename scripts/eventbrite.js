@@ -169,8 +169,6 @@ function replaceBetween2(content, start, end, value) {
     process.exit(0);
   }
 
-  const lastUpdated = new Date().toISOString();
-
   file = replaceBetween2(file, "LAST_UPDATED_START", "LAST_UPDATED_END", lastUpdated);
 
   fs.writeFileSync(FILE_PATH, file);
