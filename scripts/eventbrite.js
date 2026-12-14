@@ -11,9 +11,7 @@ if (!TOKEN || !EVENT_ID) {
 const API = "https://www.eventbriteapi.com/v3";
 
 const GA_TICKETS = [
-  "General Admission",
-  "General Admission (Hack Thursday)",
-  "Pay it Forward"
+  "General Admission"
 ];
 
 const ALLOC_KEYWORDS = {
@@ -153,20 +151,26 @@ function replaceBetween2(content, start, end, value) {
   const weeklyStr = `[${Array.from({ length: weekly.length }, (_, i) => weekly[i] ?? 0).join(",")}]`;
 
   let file = fs.readFileSync(FILE_PATH, "utf8");
+  const originalFile = file;
 
   file = replaceBetween(file, "MONTHLY_SALES_START", "MONTHLY_SALES_END", monthlyStr);
   file = replaceBetween(file, "WEEKLY_SALES_START", "WEEKLY_SALES_END", weeklyStr);
 
-  file = replaceBetween(file,"TOTAL_ALLOC_GA_START","TOTAL_ALLOC_GA_END",alloc.GA);
-  file = replaceBetween(file,"TOTAL_ALLOC_ORGANISER_START","TOTAL_ALLOC_ORGANISER_END",alloc.ORGANISER);
-  file = replaceBetween(file,"TOTAL_ALLOC_CREW_START","TOTAL_ALLOC_CREW_END",alloc.CREW);
-  file = replaceBetween(file,"TOTAL_ALLOC_SPEAKER_START","TOTAL_ALLOC_SPEAKER_END",alloc.SPEAKER);
-  file = replaceBetween(file,"TOTAL_ALLOC_SPONSOR_START","TOTAL_ALLOC_SPONSOR_END",alloc.SPONSOR);
-  file = replaceBetween(file,"TOTAL_ALLOC_VILLAGE_START","TOTAL_ALLOC_VILLAGE_END",alloc.VILLAGE);
-  file = replaceBetween(file,"TOTAL_ALLOC_PRESS_START","TOTAL_ALLOC_PRESS_END",alloc.PRESS);
-  file = replaceBetween(file,"PIF_START","PIF_END",pifCount);
-  
+  file = replaceBetween(file, "TOTAL_ALLOC_GA_START", "TOTAL_ALLOC_GA_END", alloc.GA);
+  file = replaceBetween(file, "TOTAL_ALLOC_ORGANISER_START", "TOTAL_ALLOC_ORGANISER_END", alloc.ORGANISER);
+  file = replaceBetween(file, "TOTAL_ALLOC_CREW_START", "TOTAL_ALLOC_CREW_END", alloc.CREW);
+  file = replaceBetween(file, "TOTAL_ALLOC_SPEAKER_START", "TOTAL_ALLOC_SPEAKER_END", alloc.SPEAKER);
+  file = replaceBetween(file, "TOTAL_ALLOC_SPONSOR_START", "TOTAL_ALLOC_SPONSOR_END", alloc.SPONSOR);
+  file = replaceBetween(file, "TOTAL_ALLOC_VILLAGE_START", "TOTAL_ALLOC_VILLAGE_END", alloc.VILLAGE);
+  file = replaceBetween(file, "TOTAL_ALLOC_PRESS_START", "TOTAL_ALLOC_PRESS_END", alloc.PRESS);
+  file = replaceBetween(file, "PIF_START", "PIF_END", pifCount);
+
+  if (file === originalFile) {
+    process.exit(0);
+  }
+
+  const lastUpdated = new Date().toISOString();
+
   file = replaceBetween2(file, "LAST_UPDATED_START", "LAST_UPDATED_END", lastUpdated);
 
   fs.writeFileSync(FILE_PATH, file);
-})();
