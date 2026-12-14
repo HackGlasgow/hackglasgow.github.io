@@ -172,3 +172,5 @@ function replaceBetween2(content, start, end, value) {
   file = replaceBetween2(file, "LAST_UPDATED_START", "LAST_UPDATED_END", lastUpdated);
 
   fs.writeFileSync(FILE_PATH, file);
+  
+})();
