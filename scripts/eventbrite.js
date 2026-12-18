@@ -120,7 +120,7 @@ function replaceBetween2(content, start, end, value) {
     PRESS: 0
   };
 
-  let pifCount = 0;
+  let pifCount = 15;
 
   for (const order of orders) {
     
