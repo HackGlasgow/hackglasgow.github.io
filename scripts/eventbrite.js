@@ -56,13 +56,21 @@ function isGATicket(att) {
 }
 
 function monthIndex(date) {
-  return date.getMonth(); // Jan = 0
+  const start = new Date("2026-12-01T00:00:00Z");
+
+  return (
+    (date.getFullYear() - start.getFullYear()) * 12 +
+    (date.getMonth() - start.getMonth())
+  );
 }
 
 function weekIndex(date) {
-  const start = new Date("2026-01-12T00:00:00Z");
+  const start = new Date("2026-12-01T00:00:00Z");
+
   if (date < start) return -1;
+
   const diff = date - start;
+
   return Math.floor(diff / (7 * 24 * 60 * 60 * 1000));
 }
 
@@ -89,7 +97,7 @@ function replaceBetween2(content, start, end, value) {
   const currentMonth = now.getMonth();
   const lastUpdated = new Date().toISOString();
 
-  const monthly = Array(currentMonth + 1).fill(0);
+  const monthly = Array(8).fill(0);
   const weekly = [];
 
   let alloc = {
@@ -121,7 +129,7 @@ function replaceBetween2(content, start, end, value) {
       if (isGATicket(att)) {
         // Monthly
         const m = monthIndex(created);
-        if (m <= currentMonth) {
+        if (m >= 0 && m < 8) {
           monthly[m]++;
         }
 
