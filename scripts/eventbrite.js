@@ -11,7 +11,8 @@ if (!TOKEN || !EVENT_ID) {
 const API = "https://www.eventbriteapi.com/v3";
 
 const GA_TICKETS = [
-  "General Admission"
+  "General Admission",
+  "Pay it Forward"
 ];
 
 const ALLOC_KEYWORDS = {
