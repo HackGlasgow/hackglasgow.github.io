@@ -53,13 +53,16 @@ async function fetchAllOrders() {
 }
 
 function isGATicket(att) {
-  return GA_TICKETS.includes(att.ticket_class_name);
+  return GA_TICKETS.some(
+    ticket => ticket.trim().toLowerCase() ===
+    (att.ticket_class_name || "").trim().toLowerCase()
+  );
 }
 
 function monthIndex(date) {
   const start = new Date("2026-12-01T00:00:00Z");
 
-  return (
+return (
     (date.getFullYear() - start.getFullYear()) * 12 +
     (date.getMonth() - start.getMonth())
   );
