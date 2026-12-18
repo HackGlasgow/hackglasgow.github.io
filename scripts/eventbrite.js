@@ -65,7 +65,7 @@ function monthIndex(date) {
 }
 
 function weekIndex(date) {
-  const start = new Date("2026-12-01T00:00:00Z");
+  const start = new Date("2026-12-14T00:00:00Z");
 
   if (date < start) return -1;
 
